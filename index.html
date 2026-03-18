@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>周焰焰 - 个人主页</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 导航栏 */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0,0,0,0.15);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            text-decoration: none;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #34495e;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #3498db;
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 首页 */
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .home-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 30px;
+            border: 5px solid #e8f4f8;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .home-content h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .identity {
+            font-size: 1.2rem;
+            color: #7f8c8d;
+            margin-bottom: 30px;
+        }
+        
+        .school-info {
+            margin-bottom: 30px;
+            color: #34495e;
+        }
+        
+        .school-info p {
+            margin-bottom: 10px;
+        }
+        
+        .bio {
+            max-width: 800px;
+            margin-bottom: 40px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .nav-entries {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        .nav-entry {
+            padding: 10px 20px;
+            background-color: #e8f4f8;
+            color: #2980b9;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-entry:hover {
+            background-color: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* 通用区块样式 */
+        section {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2rem;
+            color: #2c3e50;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: #3498db;
+        }
+        
+        /* 关于我 */
+        #about {
+            background-color: white;
+        }
+        
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .about-item {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .about-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .about-item h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .about-item ul {
+            list-style: none;
+        }
+        
+        .about-item ul li {
+            margin-bottom: 10px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .about-item ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+            font-weight: bold;
+        }
+        
+        /* 项目作品 */
+        #projects {
+            background-color: #f8f9fa;
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .project-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .project-content {
+            padding: 25px;
+        }
+        
+        .project-header {
+            margin-bottom: 20px;
+        }
+        
+        .project-title {
+            font-size: 1.3rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .project-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .project-desc {
+            margin-bottom: 20px;
+            color: #555;
+        }
+        
+        .project-responsibilities {
+            margin-bottom: 20px;
+        }
+        
+        .project-responsibilities h4 {
+            color: #34495e;
+            margin-bottom: 10px;
+        }
+        
+        .project-responsibilities ul {
+            list-style: none;
+        }
+        
+        .project-responsibilities ul li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .project-responsibilities ul li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: #3498db;
+        }
+        
+        .project-result {
+            color: #27ae60;
+            font-weight: 500;
+        }
+        
+        /* 技能树与证书 */
+        #skills {
+            background-color: white;
+        }
+        
+        .skills-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+        
+        .skills-item {
+            background-color: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+        }
+        
+        .skills-item h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .skill-bar {
+            margin-bottom: 20px;
+        }
+        
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        
+        .skill-name {
+            font-weight: 500;
+        }
+        
+        .skill-level {
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .skill-progress {
+            width: 100%;
+            height: 8px;
+            background-color: #e0e0e0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .skill-progress-bar {
+            height: 100%;
+            background-color: #3498db;
+            border-radius: 4px;
+            transition: width 1.5s ease;
+        }
+        
+        .certification-list {
+            list-style: none;
+        }
+        
+        .certification-list li {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .certification-list li::before {
+            content: '📜';
+            position: absolute;
+            left: 0;
+        }
+        
+        /* 未来规划 */
+        #future {
+            background-color: #f8f9fa;
+        }
+        
+        .future-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .future-item {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .future-item h3 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .future-item ul {
+            list-style: none;
+        }
+        
+        .future-item ul li {
+            margin-bottom: 15px;
+            padding-left: 30px;
+            position: relative;
+        }
+        
+        .future-item ul li::before {
+            content: '🎯';
+            position: absolute;
+            left: 0;
+        }
+        
+        .long-term {
+            font-style: italic;
+            color: #34495e;
+            line-height: 1.8;
+        }
+        
+        /* 联系我 */
+        #contact {
+            background-color: white;
+        }
+        
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .contact-item {
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-item h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .contact-item p {
+            color: #555;
+        }
+        
+        .contact-item a {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        /* 页脚 */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .home-content {
+                padding: 30px 20px;
+            }
+            
+            .home-content h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+        }
+        
+        /* 动画效果 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+        }
+        
+        .fade-in.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- 导航栏 -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#home" class="logo">周焰焰</a>
+            <button class="mobile-menu-btn" id="mobile-menu-btn">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home">首页</a></li>
+                <li><a href="#about">关于我</a></li>
+                <li><a href="#projects">项目作品</a></li>
+                <li><a href="#skills">技能树</a></li>
+                <li><a href="#future">未来规划</a></li>
+                <li><a href="#contact">联系我</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 首页 -->
+    <section id="home">
+        <div class="container">
+            <div class="home-content fade-in">
+                <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=clear%20student%20ID%20photo%20of%20a%20young%20female%20college%20student%2C%20friendly%20smile%2C%20clean%20background%2C%20professional%20looking&image_size=square_hd" alt="周焰焰" class="avatar">
+                <h1>周焰焰</h1>
+                <p class="identity">软件工程专业在读 | 前端与数据分析方向学习者</p>
+                <div class="school-info">
+                    <p>电子科技大学成都学院 · 计算机科学与技术学院</p>
+                    <p>软件工程专业（本科）｜2024级 · 预计2028年毕业</p>
+                </div>
+                <p class="bio">
+                    一名具备扎实基础的软件工程专业学生，深耕于前端开发与数据分析领域。在校期间，注重理论与实践的结合，系统掌握计算机核心基础，并通过多项课程设计与学科竞赛积累了丰富的工程实战经验。
+                    我致力于用代码构建优雅的逻辑体系，用数据挖掘深层价值，持续探索技术边界，努力成为一名具备全栈思维的技术人才。
+                </p>
+                <div class="nav-entries">
+                    <a href="#about" class="nav-entry">关于我</a>
+                    <a href="#projects" class="nav-entry">项目作品</a>
+                    <a href="#skills" class="nav-entry">技能树</a>
+                    <a href="#future" class="nav-entry">未来规划</a>
+                    <a href="#contact" class="nav-entry">联系我</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 关于我 -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>关于我</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-item fade-in">
+                    <h3>📚 教育背景</h3>
+                    <p>电子科技大学成都学院 | 软件工程专业</p>
+                    <ul>
+                        <li>核心成绩：专业核心课程平均成绩优异，保持良好学业排名。</li>
+                        <li>学习态度：具备极强的自主学习能力与逻辑思维能力，热衷攻克技术难点。</li>
+                    </ul>
+                </div>
+                <div class="about-item fade-in">
+                    <h3>💻 专业技能栈</h3>
+                    <h4>技术能力（硬核）</h4>
+                    <ul>
+                        <li>编程语言：Python（熟练掌握基础语法与数据处理库）、Java（扎实掌握面向对象设计）、HTML/CSS（精通页面布局与样式美化）。</li>
+                        <li>数据方向：SQL（熟练编写复杂查询、存储过程）、数据分析（Pandas、Matplotlib数据清洗与可视化）。</li>
+                        <li>开发工具：IntelliJ IDEA、VS Code、PyCharm、Figma、Git 版本控制。</li>
+                    </ul>
+                    <h4>综合能力（软实力）</h4>
+                    <ul>
+                        <li>技术文档：具备优秀的文案撰写与技术文档编写能力，能清晰输出设计方案与开发报告。</li>
+                        <li>表达与协作：英语口语流利（CET-4 580+），擅长团队协作与沟通，曾多次在团队项目中担任核心角色。</li>
+                        <li>设计审美：具备基础的UI/UX设计思维，能够从产品角度思考用户体验。</li>
+                    </ul>
+                </div>
+                <div class="about-item fade-in">
+                    <h3>📖 核心课程</h3>
+                    <p><strong>专业基础：</strong>数据结构与算法、操作系统、计算机网络、数据库原理、计算机组成原理。</p>
+                    <p><strong>专业进阶：</strong>机器学习基础、软件工程、操作系统、Java高级开发、前端工程化。</p>
+                </div>
+                <div class="about-item fade-in">
+                    <h3>🎋 个人愿景</h3>
+                    <p>不满足于书本知识，更热衷于在代码中构建真实的世界。</p>
+                    <p>追求技术的深度与温度，既做严谨的逻辑构建者，也做温暖的生活观察者。</p>
+                    <p>持续精进，不负韶华。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 项目作品 -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>项目作品</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">智能图书管理系统（后端开发）</h3>
+                            <div class="project-meta">
+                                <span>⏱ 时间：2025.03 - 2025.04</span>
+                                <span>🛠 技术栈：Java + MySQL + Swing</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">针对传统图书馆管理效率低下的问题，设计并开发了一套集图书借阅、库存管理、用户权限于一体的桌面管理系统。</p>
+                        <div class="project-responsibilities">
+                            <h4>核心职责：</h4>
+                            <ul>
+                                <li>数据库设计：完成E-R图建模，设计了包含用户、图书、借阅记录等多张关联表的数据库结构，保证数据完整性。</li>
+                                <li>业务逻辑开发：负责后端Service层开发，实现了图书增删改查、借阅状态追踪、逾期提醒等核心业务。</li>
+                                <li>系统优化：针对多线程并发访问进行了简单处理，提升了系统的稳定性与响应速度。</li>
+                            </ul>
+                        </div>
+                        <p class="project-result">📈 成果：系统投入课程使用，实现了图书管理的自动化与高效化。</p>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">校园二手交易平台（产品与原型设计）</h3>
+                            <div class="project-meta">
+                                <span>⏱ 时间：2025.01</span>
+                                <span>🛠 工具：Figma</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">为解决校园闲置物品流通难题，设计了一款面向大学生的C2C交易平台原型。</p>
+                        <div class="project-responsibilities">
+                            <h4>核心职责：</h4>
+                            <ul>
+                                <li>需求分析：通过问卷调查与访谈，收集了50+名同学的需求，明确了发布、搜索、聊天、评价等核心功能。</li>
+                                <li>流程设计：绘制完整的用户流程图，优化从登录到交易的全链路体验，降低操作门槛。</li>
+                                <li>UI搭建：设计了清新简约的界面风格，完成了首页、商品详情页、个人中心等高保真原型。</li>
+                            </ul>
+                        </div>
+                        <p class="project-result">📈 成果：原型获得了老师与同学的高度评价，为后续开发提供了详尽的蓝图。</p>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">Python 电商数据分析可视化平台</h3>
+                            <div class="project-meta">
+                                <span>⏱ 时间：2025.04</span>
+                                <span>🛠 技术栈：Python + Pandas + Matplotlib</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">基于公开的电商交易数据集，进行全方位的数据分析与挖掘，为商业决策提供支持。</p>
+                        <div class="project-responsibilities">
+                            <h4>核心职责：</h4>
+                            <ul>
+                                <li>数据清洗：使用Pandas进行缺失值填补、异常值检测与处理，完成数据预处理。</li>
+                                <li>探索性分析：分析用户消费行为、商品热销排行、地域分布等关键指标。</li>
+                                <li>可视化报告：利用Matplotlib绘制折线图、柱状图、热力图，生成了一份专业的交互式数据分析报告。</li>
+                            </ul>
+                        </div>
+                        <p class="project-result">📈 成果：成功挖掘出用户消费习惯与商品关联规则，为虚拟商业策略提供了数据依据。</p>
+                    </div>
+                </div>
+                <div class="project-card fade-in">
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h3 class="project-title">个人技术博客与作品集网站</h3>
+                            <div class="project-meta">
+                                <span>⏱ 时间：2025.05</span>
+                                <span>🛠 技术栈：HTML5 + CSS3 + JavaScript</span>
+                            </div>
+                        </div>
+                        <p class="project-desc">搭建个人专属站点，沉淀技术笔记与作品成果，打造个人数字名片。</p>
+                        <div class="project-responsibilities">
+                            <h4>核心职责：</h4>
+                            <ul>
+                                <li>响应式设计：适配PC与移动端，保证在不同设备下的最佳浏览体验。</li>
+                                <li>交互实现：使用JS实现平滑滚动、动态导航栏、卡片悬停等动效，提升用户体验。</li>
+                                <li>内容归档：系统化整理学习笔记、项目复盘与技术总结，形成持续增长的知识资产。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 技能树与证书 -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>技能树与证书</h2>
+            </div>
+            <div class="skills-content">
+                <div class="skills-item fade-in">
+                    <h3>🧠 专业技能</h3>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">Python</span>
+                            <span class="skill-level">进阶</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 80%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">Java</span>
+                            <span class="skill-level">中级</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 60%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">HTML/CSS</span>
+                            <span class="skill-level">精通</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 90%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">JavaScript</span>
+                            <span class="skill-level">入门中</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 40%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">SQL</span>
+                            <span class="skill-level">复杂查询优化</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                    <div class="skill-bar">
+                        <div class="skill-info">
+                            <span class="skill-name">数据分析</span>
+                            <span class="skill-level">熟练</span>
+                        </div>
+                        <div class="skill-progress">
+                            <div class="skill-progress-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="skills-item fade-in">
+                    <h3>🏆 竞赛与荣誉</h3>
+                    <ul class="certification-list">
+                        <li>
+                            <strong>全国大学生数学建模竞赛：省级二等奖（2024）</strong>
+                            <p>在赛题中负责算法建模与编程实现，团队协作完成解决方案，展现了强大的逻辑与抗压能力。</p>
+                        </li>
+                        <li>
+                            <strong>校级奖学金：校级三等奖学金（2024-2025学年）</strong>
+                        </li>
+                        <li>
+                            <strong>荣誉称号：校级“三好学生”（2024）</strong>
+                            <p>表彰学业成绩优异且综合素质全面发展。</p>
+                        </li>
+                    </ul>
+                </div>
+                <div class="skills-item fade-in">
+                    <h3>📜 资格证书</h3>
+                    <ul class="certification-list">
+                        <li>
+                            <strong>大学英语四级 (CET-4)：580+ 分（优秀水平）</strong>
+                        </li>
+                        <li>
+                            <strong>全国计算机二级证书：Python 语言程序设计</strong>
+                        </li>
+                        <li>
+                            <strong>普通话水平测试：二级甲等</strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 未来规划 -->
+    <section id="future">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>未来规划</h2>
+            </div>
+            <div class="future-content">
+                <div class="future-item fade-in">
+                    <h3>短期目标（1年内）</h3>
+                    <ul>
+                        <li>技术深挖：深入学习 JavaWeb 与 SpringBoot 框架，掌握主流后端开发技术。</li>
+                        <li>前端进阶：系统学习 JavaScript 核心原理及 Vue.js 框架，向全栈方向迈进。</li>
+                        <li>能力考证：顺利通过 软件设计师（中级） 资格考试，提升专业含金量。</li>
+                    </ul>
+                </div>
+                <div class="future-item fade-in">
+                    <h3>长期愿景</h3>
+                    <p class="long-term">成为一名兼具技术深度与产品思维的复合型人才。不仅能写出优雅高效的代码，更能理解业务需求，具备解决复杂问题的能力。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 联系我 -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title fade-in">
+                <h2>联系我</h2>
+            </div>
+            <div class="contact-content">
+                <p>感谢访问我的主页，期待与你共同成长。</p>
+                <div class="contact-info">
+                    <div class="contact-item fade-in">
+                        <h4>邮箱</h4>
+                        <p><a href="mailto:2629213167@qq.com">2629213167@qq.com</a></p>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <h4>GitHub</h4>
+                        <p><a href="https://github.com/zhouyanyan" target="_blank">github.com/zhouyanyan</a></p>
+                        <p>欢迎Star与Fork交流</p>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <h4>微信</h4>
+                        <p>zhouyanyan_2024</p>
+                        <p>添加请备注：姓名-学校-来意</p>
+                    </div>
+                    <div class="contact-item fade-in">
+                        <h4>个人站点</h4>
+                        <p><a href="http://zhouyyan.fun" target="_blank">zhouyyan.fun</a></p>
+                        <p>正在建设中，敬请期待</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 周焰焰. 保留所有权利.</p>
+        </div>
+    </footer>
+    
+    <script>
+        // 导航栏滚动效果
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+        
+        // 移动端菜单
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const navLinks = document.getElementById('nav-links');
+        
+        mobileMenuBtn.addEventListener('click', function() {
+            navLinks.classList.toggle('active');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                    
+                    // 关闭移动端菜单
+                    navLinks.classList.remove('active');
+                }
+            });
+        });
+        
+        // 滚动动画
+        function checkFade() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            const windowHeight = window.innerHeight;
+            
+            fadeElements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) {
+                    element.classList.add('active');
+                }
+            });
+        }
+        
+        // 初始检查
+        checkFade();
+        
+        // 滚动时检查
+        window.addEventListener('scroll', checkFade);
+        
+        // 技能条动画
+        function animateSkillBars() {
+            const skillBars = document.querySelectorAll('.skill-progress-bar');
+            skillBars.forEach(bar => {
+                const width = bar.style.width;
+                bar.style.width = '0';
+                setTimeout(() => {
+                    bar.style.width = width;
+                }, 300);
+            });
+        }
+        
+        // 监听技能部分的滚动
+        const skillsSection = document.getElementById('skills');
+        let skillsAnimated = false;
+        
+        window.addEventListener('scroll', function() {
+            if (!skillsAnimated) {
+                const skillsTop = skillsSection.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                if (skillsTop < windowHeight - 100) {
+                    animateSkillBars();
+                    skillsAnimated = true;
+                }
+            }
+        });
+    </script>
+</body>
+</html>
